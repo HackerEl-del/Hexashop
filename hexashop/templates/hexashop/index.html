@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+{% load shop_tags %}
+{% block main %}
+
+<!-- ***** Main Banner Area Start ***** -->
+<div class="main-banner" id="top">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="left-content">
+                    <div class="thumb">
+                        <div class="inner-content">
+                            <h4>{{ left_category.title }}</h4>
+                            <span>{{ left_category.description }}</span>
+                            <div class="main-border-button">
+                                <a href="#">Purchase Now!</a>
+                            </div>
+                        </div>
+                        <img src="{{ left_category.image.url }}" alt="{{ left_category.title }}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="right-content">
+                    <div class="row">
+                        {% for category in right_category %}
+                        <div class="col-lg-6">
+                            <div class="right-first-image">
+                                <div class="thumb">
+                                    <div class="inner-content">
+                                        <h4>{{category.title}}</h4>
+                                        <span>{{ category.description }}</span>
+                                    </div>
+                                    <div class="hover-content">
+                                        <div class="inner">
+                                            <h4>{{category.title}}</h4>
+                                            <p>{{ category.info }}</p>
+                                            <div class="main-border-button">
+                                                <a href="#">Discover More</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <img src="{{ category.image.url }}">
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ***** Main Banner Area End ***** -->
+
+<!-- ***** Men Area Starts ***** -->
+{% for category in categories %}
+<section class="section" id="men">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="section-heading">
+                    <h2>{{ category.title }}'s Latest</h2>
+                    <span>{{ category.description }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="men-item-carousel">
+                    <div class="owl-men-item owl-carousel">
+                        {% for product in category.products.all %}
+                        <div class="item">
+                            <div class="thumb">
+                                <div class="hover-content">
+                                    <ul>
+                                        <li><a href="{% url 'product' product.pk %}"><i class="fa fa-eye"></i></a></li>
+                                        {% if request.user.is_authenticated %}
+                                        {% get_likes request.user as likes %}
+                                        <li><a href="{% url 'like_toggle' product.pk %}">
+                                            {% if product in likes %}
+                                            <i class="fa fa-heart text-danger"></i>
+                                            {% else %}
+                                            <i class="fa fa-heart"></i>
+                                            {% endif %}
+                                        </a></li>
+                                        <li><a href="{% url 'basket_add' product.pk %}"><i class="fa fa-shopping-cart"></i></a></li>
+                                        {% else %}
+                                        <li><a href="{% url 'signin' %}"><i class="fa fa-heart"></i></a></li>
+                                        <li><a href="{% url 'signin' %}"><i class="fa fa-shopping-cart"></i></a></li>
+                                        {% endif %}
+                                    </ul>
+                                </div>
+                                <img src="{{ product.get_image }}" alt="{{ product.title }}" height="370" width="340"
+                                style="object-fit: cover; border-radius: 10px; display: block;">
+                            </div>
+                            <div class="down-content">
+                                <h4>{{ product.title }}</h4>
+                                <span>${{ product.types.first.price }}</span>
+                                <ul class="stars">
+                                    <li><i class="fa fa-star"></i></li>
+                                    <li><i class="fa fa-star"></i></li>
+                                    <li><i class="fa fa-star"></i></li>
+                                    <li><i class="fa fa-star"></i></li>
+                                    <li><i class="fa fa-star"></i></li>
+                                </ul>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endfor %}
+<!-- ***** Men Area Ends ***** -->
+
+<!-- ***** Explore Area Starts ***** -->
+<section class="section" id="explore">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="left-content">
+                    <h2>{{explore.title}}</h2>
+                    <span>{{ explore.description }}</span>
+                    <div class="quote">
+                        <i class="fa fa-quote-left"></i><p>{{ explore.quote }}</p>
+                    </div>
+                    <p>{{ explore.info }}</p>
+                    <div class="main-border-button">
+                        <a href="{% url 'products' %}">Discover More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="right-content">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="leather">
+                                <h4>Leather Bags</h4>
+                                <span>Latest Collection</span>
+                            </div>
+                        </div>
+                        {% with images=explore.explore_images.all %}
+                        <div class="col-lg-6">
+                            <div class="first-image">
+                                <img src="{{ images.0.image.url }}" alt="">
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="second-image">
+                                <img src="{{ images.1.image.url }}" alt="">
+                            </div>
+                        </div>
+                        {% endwith %}
+                        <div class="col-lg-6">
+                            <div class="types">
+                                <h4>Different Types</h4>
+                                <span>Over 304 Products</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ***** Explore Area Ends ***** -->
+
+<!-- ***** Social Area Starts ***** -->
+<section class="section" id="social">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-heading">
+                    <h2>Social Media</h2>
+                    <span>Details to details is what makes Hexashop different from the other themes.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row images">
+            {% for media in social_media %}
+            <div class="col-2">
+                <div class="thumb">
+                    <div class="icon">
+                        <a href="{{ media.link }}">
+                            <h6>{{ media.title }}</h6>
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                    </div>
+                    <img src="{{ media.image.url }}" alt="{{ media.title }}">
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<!-- ***** Social Area Ends ***** -->
+
+<!-- ***** Subscribe Area Starts ***** -->
+<div class="subscribe">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="section-heading">
+                    <h2>By Subscribing To Our Newsletter You Can Get 30% Off</h2>
+                    <span>Details to details is what makes Hexashop different from the other themes.</span>
+                </div>
+                <form id="subscribe" action="" method="get">
+                    <div class="row">
+                      <div class="col-lg-5">
+                        <fieldset>
+                          <input name="name" type="text" id="name" placeholder="Your Name" required="">
+                        </fieldset>
+                      </div>
+                      <div class="col-lg-5">
+                        <fieldset>
+                          <input name="email" type="text" id="email" pattern="[^ @]*@[^ @]*" placeholder="Your Email Address" required="">
+                        </fieldset>
+                      </div>
+                      <div class="col-lg-2">
+                        <fieldset>
+                          <button type="submit" id="form-submit" class="main-dark-button"><i class="fa fa-paper-plane"></i></button>
+                        </fieldset>
+                      </div>
+                    </div>
+                </form>
+            </div>
+            <div class="col-lg-4">
+                <div class="row">
+                    <div class="col-6">
+                        <ul>
+                            <li>Store Location:<br><span>Sunny Isles Beach, FL 33160, United States</span></li>
+                            <li>Phone:<br><span>010-020-0340</span></li>
+                            <li>Office Location:<br><span>North Miami Beach</span></li>
+                        </ul>
+                    </div>
+                    <div class="col-6">
+                        <ul>
+                            <li>Work Hours:<br><span>07:30 AM - 9:30 PM Daily</span></li>
+                            <li>Email:<br><span>info@company.com</span></li>
+                            <li>Social Media:<br><span><a href="#">Facebook</a>, <a href="#">Instagram</a>, <a href="#">Behance</a>, <a href="#">Linkedin</a></span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ***** Subscribe Area Ends ***** -->
+
+{% endblock main %}

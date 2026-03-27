@@ -1,0 +1,45 @@
+{% load static %}
+<header class="header-area header-sticky">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav class="main-nav">
+                    <!-- ***** Logo Start ***** -->
+                    <a href="{% url 'home' %}" class="logo">
+                        <img src="{% static 'images/logo.png' %}" alt="logo">
+                    </a>
+                    <!-- ***** Logo End ***** -->
+                    <!-- ***** Menu Start ***** -->
+                    <ul class="nav">
+                        <li class="scroll-to-section"><a href="{% url 'home' %}" class="active">Home</a></li>
+                        <li class="submenu">
+                            <a href="javascript:;">Pages</a>
+                            <ul>
+                                <li><a href="{% url 'about' %}">About Us</a></li>
+                                <li><a href="{% url 'products' %}">Products</a></li>
+                                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu">
+                            <a href="javascript:;">Account</a>
+                            <ul>
+                                {% if not request.user.is_authenticated %}
+                                <li><a href="{% url 'signin' %}">Sign In</a></li>
+                                <li><a href="{% url 'signup' %}">Sign Up</a></li>
+                                {% else %}
+                                <li><a href="{% url 'basket' %}">Basket</a> </li>
+                                <li><a href="{% url 'likes' %}">Likes</a> </li>
+                                <li><a href="{% url 'signout' %}">Sign Out</a></li>
+                                {% endif %}
+                            </ul>
+                        </li>
+                    </ul>
+                    <a class='menu-trigger'>
+                        <span>Menu</span>
+                    </a>
+                    <!-- ***** Menu End ***** -->
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>

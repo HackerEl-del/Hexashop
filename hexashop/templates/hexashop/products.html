@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load shop_tags %}
+{% block main %}
+<!-- ***** Main Banner Area Start ***** -->
+<div class="page-heading" id="top">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="inner-content">
+                    <h2>Check Our Products</h2>
+                    <span>Awesome &amp; Creative HTML CSS layout by TemplateMo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ***** Main Banner Area End ***** -->
+
+<!-- ***** Products Area Starts ***** -->
+<section class="section" id="products">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-heading">
+                    <h2>Our Latest Products</h2>
+                    <span>Check out all of our products.</span>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-lg-12 d-flex justify-content-end">
+                <form method="GET" action="{% url 'products' %}" class="d-flex align-items-center gap-3">
+                    <div class="row" style="margin-bottom: 20px;">
+                        <div class="col-lg-6">
+                            <select name="category" onchange="this.form.submit()" class="form-select">
+                                <option value="">Barcha kategoriyalar</option>
+                                {% for category in category_list %}
+                                    <option value="{{ category.id }}"
+                                        {% if current_category|add:"0" == category.id %}selected{% endif %}>
+                                        {{ category.title }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-lg-4">
+                            <select name="sort" onchange="this.form.submit()" class="form-select">
+                                <option value="">Saralash</option>
+                                <option value="price_low" {% if current_sort == 'price_low' %}selected{% endif %}>Arzon -> Qimmat</option>
+                                <option value="price_high" {% if current_sort == 'price_high' %}selected{% endif %}>Qimmat -> Arzon</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row">
+            {% for product in products %}
+            <div class="col-lg-4">
+                <div class="item">
+                    <div class="thumb">
+                        <div class="hover-content">
+                            <ul>
+                                <li><a href="{% url 'product' product.pk %}"><i class="fa fa-eye"></i></a></li>
+                                {% if request.user.is_authenticated %}
+                                {% get_likes request.user as likes %}
+                                <li><a href="{% url 'like_toggle' product.pk %}">
+                                    {% if product in likes %}
+                                    <i class="fa fa-heart text-danger"></i>
+                                    {% else %}
+                                    <i class="fa fa-heart"></i>
+                                    {% endif %}
+                                </a></li>
+                                <li><a href="{% url 'basket_add' product.pk %}"><i class="fa fa-shopping-cart"></i></a></li>
+                                {% else %}
+                                <li><a href="{% url 'signin' %}"><i class="fa fa-heart"></i></a></li>
+                                <li><a href="{% url 'signin' %}"><i class="fa fa-shopping-cart"></i></a></li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                        <img src="{{product.get_image}}" alt="{{product.title}}" height="370"
+                        style="object-fit: cover; border-radius: 10px; display: block;">
+                    </div>
+                    <div class="down-content">
+                        <h4>{{product.title}}</h4>
+                        <span>${{product.types.first.price}}</span>
+                        <ul class="stars">
+                            <li><i class="fa fa-star"></i></li>
+                            <li><i class="fa fa-star"></i></li>
+                            <li><i class="fa fa-star"></i></li>
+                            <li><i class="fa fa-star"></i></li>
+                            <li><i class="fa fa-star"></i></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            <div class="col-lg-12">
+                <div class="pagination">
+                    <ul>
+                        {% if page_obj.has_previous %}
+                            <li><a href="?page={{ page_obj.previous_page_number }}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}"><</a></li>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                            <li class="{% if page_obj.number == num %}active{% endif %}">
+                                <a href="?page={{ num }}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}">{{ num }}</a>
+                            </li>
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <li><a href="?page={{ page_obj.next_page_number }}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}">></a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ***** Products Area Ends ***** -->
+{% endblock main %}
